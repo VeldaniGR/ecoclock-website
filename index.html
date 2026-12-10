@@ -619,6 +619,7 @@ footer{border-top:1px solid var(--border); padding-block:52px 40px; background:v
         <span data-i18n="download_beta"></span>
       </a>
       <a class="btn btn-ghost" href="#sos" data-i18n="hero_sos_cta"></a>
+      <a class="btn btn-ghost" href="#balance" data-i18n="hero_balance_cta"></a>
     </div>
     <a class="scroll-cue" href="#estado">
       <span data-i18n="hero_scroll_cta"></span> <span class="chev">⌄</span>
@@ -822,6 +823,41 @@ footer{border-top:1px solid var(--border); padding-block:52px 40px; background:v
     <a class="btn btn-primary" href="https://crisis.ecoclock.org" target="_blank" rel="noopener" data-i18n="sos_cta"></a>
   </section>
 
+  <section id="balance" class="container" style="scroll-margin-top:72px">
+    <div class="section-headrow section-head">
+      <div>
+        <span class="eyebrow" data-i18n="bal_eyebrow"></span>
+        <h2>Eco'clock Balance</h2>
+        <p data-i18n="bal_subtitle"></p>
+      </div>
+    </div>
+
+    <div class="featured-grid">
+      <article class="card card-featured">
+        <div class="card-top"><div class="card-icon" aria-hidden="true">⚡</div></div>
+        <h3 data-i18n="bal_cost_title"></h3>
+        <p class="card-desc" data-i18n="bal_cost_note"></p>
+        <div class="stat-list">
+          <div class="stat-row"><span class="stat-label" data-i18n="bal_water"></span><span class="stat-value" id="balWater">–</span></div>
+          <div class="stat-row"><span class="stat-label" data-i18n="bal_energy"></span><span class="stat-value" id="balEnergy">–</span></div>
+          <div class="stat-row"><span class="stat-label">CO₂</span><span class="stat-value" id="balCo2">–</span></div>
+        </div>
+      </article>
+
+      <article class="card card-featured">
+        <div class="card-top"><div class="card-icon" aria-hidden="true">🛰️</div><span class="badge badge-ref">beta</span></div>
+        <h3 data-i18n="bal_net_title"></h3>
+        <p class="card-desc" data-i18n="bal_net_note"></p>
+        <div class="stat-list">
+          <div class="stat-row"><span class="stat-label" data-i18n="bal_tasks"></span><span class="stat-value" id="balTasks">–</span></div>
+          <div class="stat-row"><span class="stat-label" data-i18n="bal_real"></span><span class="stat-value" id="balReal">–</span></div>
+        </div>
+      </article>
+    </div>
+
+    <p class="card-desc" style="margin-top:14px"><span id="balFoot"></span> · <a href="https://api.ecoclock.org/api/balance/metodologia" target="_blank" rel="noopener" data-i18n="bal_method"></a></p>
+  </section>
+
 <section id="verificacion" class="container verificacion">
   <span class="eyebrow" data-i18n="verify_eyebrow"></span>
   <h2 data-i18n="verify_title"></h2>
@@ -971,6 +1007,20 @@ const LOCALE_MAP = {
 /* ---------- 2) I18N RESOURCES ---------- */
 const I18N_RESOURCES = {
 ca:{translation:{
+  hero_balance_cta:"Balanç",
+  bal_eyebrow:"Transparència",
+  bal_subtitle:"El que costa construir i operar Eco'clock, i el que ha fet la xarxa.",
+  bal_cost_title:"El que ha costat",
+  bal_water:"Aigua",
+  bal_energy:"Energia",
+  bal_cost_note:"Consultes d’IA per desenvolupar + servidor. Estimacions conservadores.",
+  bal_net_title:"El que ha fet la xarxa",
+  bal_tasks:"Tasques completades",
+  bal_real:"Amb dades reals",
+  bal_net_note:"Fase beta: la majoria de tasques fan servir resultats de prova. El comptador de dades reals creixerà quan s’activin campanyes amb fonts reals.",
+  bal_method:"Metodologia",
+  bal_updated:"Actualitzat",
+  bal_stale:"Dada desada (sense connexió amb el servidor)",
   lang_label:"Idioma", theme_label:"Vista", theme_day:"Dia", theme_dusk:"Crepuscle", theme_night:"Nit", theme_auto:"Automàtic",
   hero_local_time_label:"La teva hora local",
   hero_eyebrow:"Monitor ambiental en temps real · 2026",
@@ -1039,6 +1089,20 @@ ca:{translation:{
   nav_verify: "Verificació",  // solo si añades el enlace en el menú
 }},
 es:{translation:{
+  hero_balance_cta:"Balance",
+  bal_eyebrow:"Transparencia",
+  bal_subtitle:"Lo que cuesta construir y operar Eco'clock, y lo que ha hecho la red.",
+  bal_cost_title:"Lo que ha costado",
+  bal_water:"Agua",
+  bal_energy:"Energía",
+  bal_cost_note:"Consultas de IA para desarrollar + servidor. Estimaciones conservadoras.",
+  bal_net_title:"Lo que ha hecho la red",
+  bal_tasks:"Tareas completadas",
+  bal_real:"Con datos reales",
+  bal_net_note:"Fase beta: la mayoría de las tareas usan resultados de prueba. El contador de datos reales crecerá al activarse campañas con fuentes reales.",
+  bal_method:"Metodología",
+  bal_updated:"Actualizado",
+  bal_stale:"Dato guardado (sin conexión con el servidor)",
   lang_label:"Idioma", theme_label:"Vista", theme_day:"Día", theme_dusk:"Crepúsculo", theme_night:"Noche", theme_auto:"Automático",
   hero_local_time_label:"Tu hora local",
   hero_eyebrow:"Monitor ambiental en tiempo real · 2026",
@@ -1107,6 +1171,20 @@ es:{translation:{
   nav_verify: "Verificación",  // solo si añades el enlace en el menú
 }},
 eu:{translation:{
+  hero_balance_cta:"Balantzea",
+  bal_eyebrow:"Gardentasuna",
+  bal_subtitle:"Eco'clock eraikitzeak eta martxan edukitzeak zer kostatzen duen, eta sareak zer egin duen.",
+  bal_cost_title:"Zer kostatu den",
+  bal_water:"Ura",
+  bal_energy:"Energia",
+  bal_cost_note:"Garapenerako AA kontsultak + zerbitzaria. Kalkulu kontserbadoreak.",
+  bal_net_title:"Sareak egindakoa",
+  bal_tasks:"Burututako zereginak",
+  bal_real:"Benetako datuekin",
+  bal_net_note:"Beta fasea: zeregin gehienek proba-emaitzak erabiltzen dituzte. Benetako datuen kontagailua hazi egingo da benetako iturriak dituzten kanpainak aktibatzean.",
+  bal_method:"Metodologia",
+  bal_updated:"Eguneratuta",
+  bal_stale:"Gordetako datua (zerbitzariarekin konexiorik gabe)",
   lang_label:"Hizkuntza", theme_label:"Ikuspegia", theme_day:"Eguna", theme_dusk:"Ilunabarra", theme_night:"Gaua", theme_auto:"Automatikoa",
   hero_local_time_label:"Zure ordu lokala",
   hero_eyebrow:"Ingurumen-monitorea denbora errealean · 2026",
@@ -1175,6 +1253,20 @@ eu:{translation:{
   nav_verify: "Egiaztapena",  // solo si añades el enlace en el menú
 }},
 en:{translation:{
+  hero_balance_cta:"Balance",
+  bal_eyebrow:"Transparency",
+  bal_subtitle:"What it costs to build and run Eco'clock, and what the network has done.",
+  bal_cost_title:"What it has cost",
+  bal_water:"Water",
+  bal_energy:"Energy",
+  bal_cost_note:"AI queries for development + server. Conservative estimates.",
+  bal_net_title:"What the network has done",
+  bal_tasks:"Tasks completed",
+  bal_real:"With real data",
+  bal_net_note:"Beta phase: most tasks still use test results. The real-data counter grows as campaigns with real sources go live.",
+  bal_method:"Methodology",
+  bal_updated:"Updated",
+  bal_stale:"Saved data (server unreachable)",
   lang_label:"Language", theme_label:"View", theme_day:"Day", theme_dusk:"Dusk", theme_night:"Night", theme_auto:"Auto",
   hero_local_time_label:"Your local time",
   hero_eyebrow:"Real-time environmental monitor · 2026",
@@ -1243,6 +1335,20 @@ en:{translation:{
   nav_verify: "Verification",  // solo si añades el enlace en el menú
 }},
 fr:{translation:{
+  hero_balance_cta:"Bilan",
+  bal_eyebrow:"Transparence",
+  bal_subtitle:"Ce que coûtent la construction et l’exploitation d’Eco'clock, et ce que le réseau a accompli.",
+  bal_cost_title:"Ce que cela a coûté",
+  bal_water:"Eau",
+  bal_energy:"Énergie",
+  bal_cost_note:"Requêtes d’IA pour le développement + serveur. Estimations prudentes.",
+  bal_net_title:"Ce que le réseau a accompli",
+  bal_tasks:"Tâches terminées",
+  bal_real:"Avec données réelles",
+  bal_net_note:"Phase bêta : la plupart des tâches utilisent encore des résultats de test. Le compteur de données réelles augmentera avec l’activation de campagnes à sources réelles.",
+  bal_method:"Méthodologie",
+  bal_updated:"Mis à jour",
+  bal_stale:"Donnée enregistrée (serveur injoignable)",
   lang_label:"Langue", theme_label:"Affichage", theme_day:"Jour", theme_dusk:"Crépuscule", theme_night:"Nuit", theme_auto:"Auto",
   hero_local_time_label:"Votre heure locale",
   hero_eyebrow:"Moniteur environnemental en temps réel · 2026",
@@ -1311,6 +1417,20 @@ fr:{translation:{
   nav_verify: "Vérification",  // solo si añades el enlace en el menú
 }},
 de:{translation:{
+  hero_balance_cta:"Bilanz",
+  bal_eyebrow:"Transparenz",
+  bal_subtitle:"Was Aufbau und Betrieb von Eco'clock kosten – und was das Netzwerk geleistet hat.",
+  bal_cost_title:"Was es gekostet hat",
+  bal_water:"Wasser",
+  bal_energy:"Energie",
+  bal_cost_note:"KI-Anfragen für die Entwicklung + Server. Konservative Schätzungen.",
+  bal_net_title:"Was das Netzwerk geleistet hat",
+  bal_tasks:"Abgeschlossene Aufgaben",
+  bal_real:"Mit echten Daten",
+  bal_net_note:"Beta-Phase: Die meisten Aufgaben nutzen noch Testergebnisse. Der Zähler für echte Daten wächst, sobald Kampagnen mit echten Quellen starten.",
+  bal_method:"Methodik",
+  bal_updated:"Aktualisiert",
+  bal_stale:"Gespeicherte Daten (Server nicht erreichbar)",
   lang_label:"Sprache", theme_label:"Ansicht", theme_day:"Tag", theme_dusk:"Dämmerung", theme_night:"Nacht", theme_auto:"Automatisch",
   hero_local_time_label:"Deine Ortszeit",
   hero_eyebrow:"Umweltmonitor in Echtzeit · 2026",
@@ -1379,6 +1499,20 @@ de:{translation:{
   nav_verify: "Überprüfung",  // solo si añades el enlace en el menú
 }},
 it:{translation:{
+  hero_balance_cta:"Bilancio",
+  bal_eyebrow:"Trasparenza",
+  bal_subtitle:"Quanto costa costruire e gestire Eco'clock, e che cosa ha fatto la rete.",
+  bal_cost_title:"Quanto è costato",
+  bal_water:"Acqua",
+  bal_energy:"Energia",
+  bal_cost_note:"Richieste IA per lo sviluppo + server. Stime prudenti.",
+  bal_net_title:"Che cosa ha fatto la rete",
+  bal_tasks:"Attività completate",
+  bal_real:"Con dati reali",
+  bal_net_note:"Fase beta: la maggior parte delle attività usa ancora risultati di prova. Il contatore dei dati reali crescerà con l’attivazione di campagne con fonti reali.",
+  bal_method:"Metodologia",
+  bal_updated:"Aggiornato",
+  bal_stale:"Dato salvato (server non raggiungibile)",
   lang_label:"Lingua", theme_label:"Vista", theme_day:"Giorno", theme_dusk:"Crepuscolo", theme_night:"Notte", theme_auto:"Automatico",
   hero_local_time_label:"La tua ora locale",
   hero_eyebrow:"Monitor ambientale in tempo reale · 2026",
@@ -1447,6 +1581,20 @@ it:{translation:{
   nav_verify: "Verifica",  // solo si añades el enlace en el menú
 }},
 pt:{translation:{
+  hero_balance_cta:"Balanço",
+  bal_eyebrow:"Transparência",
+  bal_subtitle:"O que custa construir e operar o Eco'clock, e o que a rede já fez.",
+  bal_cost_title:"O que custou",
+  bal_water:"Água",
+  bal_energy:"Energia",
+  bal_cost_note:"Consultas de IA para desenvolvimento + servidor. Estimativas conservadoras.",
+  bal_net_title:"O que a rede fez",
+  bal_tasks:"Tarefas concluídas",
+  bal_real:"Com dados reais",
+  bal_net_note:"Fase beta: a maioria das tarefas ainda usa resultados de teste. O contador de dados reais crescerá à medida que campanhas com fontes reais forem ativadas.",
+  bal_method:"Metodologia",
+  bal_updated:"Atualizado",
+  bal_stale:"Dado guardado (servidor inacessível)",
   lang_label:"Idioma", theme_label:"Visualização", theme_day:"Dia", theme_dusk:"Crepúsculo", theme_night:"Noite", theme_auto:"Automático",
   hero_local_time_label:"Sua hora local",
   hero_eyebrow:"Monitor ambiental em tempo real · 2026",
@@ -1515,6 +1663,20 @@ pt:{translation:{
   nav_verify: "Verificação",  // solo si añades el enlace en el menú
 }},
 zh:{translation:{
+  hero_balance_cta:"平衡",
+  bal_eyebrow:"透明度",
+  bal_subtitle:"构建和运营 Eco'clock 的成本，以及网络已完成的工作。",
+  bal_cost_title:"已产生的成本",
+  bal_water:"水",
+  bal_energy:"能源",
+  bal_cost_note:"用于开发的 AI 查询 + 服务器。保守估算。",
+  bal_net_title:"网络已完成的工作",
+  bal_tasks:"已完成任务",
+  bal_real:"使用真实数据",
+  bal_net_note:"测试阶段：大多数任务仍使用测试结果。随着使用真实数据源的活动上线，真实数据计数将增长。",
+  bal_method:"方法说明",
+  bal_updated:"更新于",
+  bal_stale:"已保存的数据（无法连接服务器）",
   lang_label:"语言", theme_label:"视图", theme_day:"白天", theme_dusk:"黄昏", theme_night:"夜晚", theme_auto:"自动",
   hero_local_time_label:"您的当地时间",
   hero_eyebrow:"实时环境监测 · 2026",
@@ -1583,6 +1745,20 @@ zh:{translation:{
   nav_verify: "確認",  // solo si añades el enlace en el menú
 }},
 ja:{translation:{
+  hero_balance_cta:"バランス",
+  bal_eyebrow:"透明性",
+  bal_subtitle:"Eco'clock の構築と運用にかかるコストと、ネットワークの成果。",
+  bal_cost_title:"これまでのコスト",
+  bal_water:"水",
+  bal_energy:"エネルギー",
+  bal_cost_note:"開発用の AI クエリ＋サーバー。控えめな推定値。",
+  bal_net_title:"ネットワークの成果",
+  bal_tasks:"完了したタスク",
+  bal_real:"実データあり",
+  bal_net_note:"ベータ版：ほとんどのタスクはまだテスト結果を使用しています。実データのキャンペーンが始まるにつれ、実データのカウンターが増えていきます。",
+  bal_method:"方法論",
+  bal_updated:"更新",
+  bal_stale:"保存済みデータ（サーバーに接続できません）",
   lang_label:"言語", theme_label:"表示", theme_day:"昼", theme_dusk:"たそがれ", theme_night:"夜", theme_auto:"自動",
   hero_local_time_label:"現地時刻",
   hero_eyebrow:"リアルタイム環境モニター · 2026",
@@ -1651,6 +1827,20 @@ ja:{translation:{
   nav_verify: "検証",  // solo si añades el enlace en el menú
 }},
 ru:{translation:{
+  hero_balance_cta:"Баланс",
+  bal_eyebrow:"Прозрачность",
+  bal_subtitle:"Сколько стоит создание и работа Eco'clock и что сделала сеть.",
+  bal_cost_title:"Во что это обошлось",
+  bal_water:"Вода",
+  bal_energy:"Энергия",
+  bal_cost_note:"Запросы к ИИ для разработки + сервер. Консервативные оценки.",
+  bal_net_title:"Что сделала сеть",
+  bal_tasks:"Выполнено задач",
+  bal_real:"С реальными данными",
+  bal_net_note:"Бета-версия: большинство задач пока используют тестовые результаты. Счётчик реальных данных будет расти по мере запуска кампаний с реальными источниками.",
+  bal_method:"Методология",
+  bal_updated:"Обновлено",
+  bal_stale:"Сохранённые данные (сервер недоступен)",
   lang_label:"Язык", theme_label:"Вид", theme_day:"День", theme_dusk:"Сумерки", theme_night:"Ночь", theme_auto:"Авто",
   hero_local_time_label:"Ваше местное время",
   hero_eyebrow:"Экологический монитор в реальном времени · 2026",
@@ -1719,6 +1909,20 @@ ru:{translation:{
   nav_verify: "Проверка",  // solo si añades el enlace en el menú
 }},
 ar:{translation:{
+  hero_balance_cta:"الميزان",
+  bal_eyebrow:"الشفافية",
+  bal_subtitle:"ما تكلّفه إنشاء Eco'clock وتشغيله، وما أنجزته الشبكة.",
+  bal_cost_title:"ما كلّفه",
+  bal_water:"الماء",
+  bal_energy:"الطاقة",
+  bal_cost_note:"استعلامات الذكاء الاصطناعي للتطوير + الخادم. تقديرات متحفظة.",
+  bal_net_title:"ما أنجزته الشبكة",
+  bal_tasks:"المهام المكتملة",
+  bal_real:"ببيانات حقيقية",
+  bal_net_note:"المرحلة التجريبية: ما زالت معظم المهام تستخدم نتائج اختبارية. سيزداد عدّاد البيانات الحقيقية مع إطلاق حملات بمصادر حقيقية.",
+  bal_method:"المنهجية",
+  bal_updated:"آخر تحديث",
+  bal_stale:"بيانات محفوظة (تعذّر الاتصال بالخادم)",
   lang_label:"اللغة", theme_label:"المظهر", theme_day:"نهار", theme_dusk:"غسق", theme_night:"ليل", theme_auto:"تلقائي",
   hero_local_time_label:"توقيتك المحلي",
   hero_eyebrow:"مراقبة بيئية في الوقت الفعلي · 2026",
@@ -2316,6 +2520,43 @@ document.addEventListener('DOMContentLoaded', function(){
     });
   });
 
+</script>
+
+<script>
+/* Eco'clock Balance: lee /api/balance y reutiliza LOCALE_MAP / i18next de la página */
+(function(){
+  var API = "https://api.ecoclock.org/api/balance";
+  var SNAP = {actualizado:"2026-12-10T12:05:34Z", huella:{agua_litros:4.4, energia_kwh:13.5, co2_kg:2.5},
+              actividad:{tareas_completadas:107042, resultados_reales:{tareas:0}}};
+  var last = null, stale = false;
+  function loc(){ try{ return (typeof LOCALE_MAP !== "undefined" && LOCALE_MAP[i18next.language]) || "en-US"; }catch(e){ return "en-US"; } }
+  function set(id, t){ var el = document.getElementById(id); if(el) el.textContent = t; }
+  function render(){
+    if(!last || !i18next.isInitialized) return;
+    var l = loc(), h = last.huella || {}, a = last.actividad || {};
+    var d1 = new Intl.NumberFormat(l, {maximumFractionDigits:1}), n0 = new Intl.NumberFormat(l);
+    set("balWater", d1.format(h.agua_litros) + " L");
+    set("balEnergy", d1.format(h.energia_kwh) + " kWh");
+    set("balCo2", d1.format(h.co2_kg) + " kg");
+    set("balTasks", n0.format(a.tareas_completadas));
+    set("balReal", n0.format((a.resultados_reales || {}).tareas || 0));
+    var w = new Date(last.actualizado);
+    var ds = isNaN(w) ? "" : w.toLocaleString(l, {dateStyle:"medium", timeStyle:"short"});
+    set("balFoot", i18next.t((stale || last.obsoleto) ? "bal_stale" : "bal_updated") + (ds ? ": " + ds : ""));
+  }
+  function load(){
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var t = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 8000);
+    fetch(API, ctrl ? {signal:ctrl.signal} : {})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(d){ clearTimeout(t); last = d; stale = false; render(); })
+      .catch(function(){ clearTimeout(t); last = last || SNAP; stale = true; render(); });
+  }
+  i18next.on("initialized", render);
+  i18next.on("languageChanged", render);
+  load();
+  setInterval(load, 10 * 60 * 1000);
+})();
 </script>
 
 </body>
