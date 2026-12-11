@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="auto">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eco’clock — Methodology</title>
+<link rel="canonical" href="https://ecoclock.org/methodology">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%231f8a92' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%231f8a92'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme="day"]{--bg:#f6f1e3;--surface:#fffdf7;--surface-2:#efe6ce;--text:#1c231b;--dim:#5b6357;--border:rgba(24,32,25,.12);--accent:#145560;--ink:#fff;--real:#2f7d4a;--beta:#b8641f}
+[data-theme="dusk"]{--bg:#2b2418;--surface:#362d1f;--surface-2:#41351f;--text:#f3e8cf;--dim:#c9b998;--border:rgba(243,232,207,.14);--accent:#ff8a65;--ink:#241206;--real:#9ccb5f;--beta:#ffab91}
+[data-theme="night"]{--bg:#0c1712;--surface:#12201a;--surface-2:#182a21;--text:#eef2ea;--dim:#9db3a4;--border:rgba(238,242,234,.1);--accent:#9ccb5f;--ink:#0c1712;--real:#9ccb5f;--beta:#ff8a65}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 'Work Sans',system-ui,sans-serif;transition:background .4s,color .4s}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;flex-wrap:wrap}
+.brand{font:700 1.2rem 'Fraunces',Georgia,serif;color:var(--accent);text-decoration:none}
+select{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 8px;font:inherit;font-size:.9rem}
+h1{font:700 clamp(2rem,5vw,3rem)/1.1 'Fraunces',Georgia,serif;margin:40px 0 8px}
+h2{font:600 1.5rem 'Fraunces',Georgia,serif;margin:40px 0 14px}
+ol{list-style:none;counter-reset:s;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+ol li{counter-increment:s;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}
+ol li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--ink);font-weight:600;margin-bottom:8px}
+.note{color:var(--dim);border-inline-start:3px solid var(--accent);padding-inline-start:12px}
+.live{display:flex;gap:12px;flex-wrap:wrap}
+.live div{flex:1 1 150px;background:var(--surface-2);border-radius:14px;padding:14px 16px}
+.live b{display:block;font:700 2rem 'Fraunces',Georgia,serif;color:var(--accent)}
+.live span{color:var(--dim);font-size:.85rem}
+.tw{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface)}
+table{width:100%;border-collapse:collapse}
+th{background:var(--surface-2);text-align:start;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+th,td{padding:14px 16px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td small{display:block;font:500 .75rem 'IBM Plex Mono',monospace;color:var(--dim)}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;font-weight:600;border:1px solid currentColor}
+.real{color:var(--real)}.beta{color:var(--beta)}.dev{color:var(--dim)}
+.links{margin:16px 0;display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}
+a{color:var(--accent)}
+footer{margin:40px 0 60px}
+@media(max-width:640px){thead{display:none}tr,td{display:block}td{border:0;padding:4px 16px}tr{padding:10px 0;border-bottom:1px solid var(--border)}td:last-child{padding-bottom:10px}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <a class="brand" href="/">Eco’clock</a>
+  <div>
+    <select id="lang" aria-label="Language">
+      <option value="es">Español</option><option value="ca">Català</option><option value="eu">Euskera</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ru">Русский</option><option value="ar">العربية</option>
+    </select>
+    <select id="theme" aria-label="Theme">
+      <option value="day" data-k="day"></option><option value="dusk" data-k="dusk"></option><option value="night" data-k="night"></option><option value="auto" data-k="auto"></option>
+    </select>
+  </div>
+</div></div>
+
+<main class="wrap">
+  <h1 data-k="title"></h1>
+  <h2 data-k="vt"></h2>
+  <ol><li data-k="v1"></li><li data-k="v2"></li><li data-k="v3"></li><li data-k="v4"></li></ol>
+  <p class="note" data-k="note"></p>
+
+  <h2 data-k="live"></h2>
+  <div class="live">
+    <div><b id="n1">—</b><span data-k="l1"></span></div>
+    <div><b id="n2">—</b><span data-k="l2"></span></div>
+  </div>
+
+  <h2 data-k="tt"></h2>
+  <div class="tw"><table>
+    <thead><tr><th data-k="c1"></th><th data-k="c2"></th><th data-k="c3"></th></tr></thead>
+    <tbody>
+      <tr><td><strong data-k="r1"></strong><small>GBIF</small></td><td data-k="w1"></td><td><span class="chip real" data-k="s1"></span></td></tr>
+      <tr><td><strong data-k="r2"></strong><small>Sentinel-2 · Copernicus</small></td><td data-k="w2"></td><td><span class="chip beta" data-k="s2"></span></td></tr>
+      <tr><td><strong data-k="r3"></strong><small>Sentinel-2 · Atlas Posidonia</small></td><td data-k="w3"></td><td><span class="chip beta" data-k="s2"></span></td></tr>
+      <tr><td><strong data-k="r4"></strong><small>Copernicus Marine</small></td><td data-k="w4"></td><td><span class="chip dev" data-k="s3"></span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="links">
+    <a href="https://www.gbif.org" rel="noopener">GBIF</a>
+    <a href="https://dataspace.copernicus.eu" rel="noopener">Copernicus Data Space</a>
+    <a href="https://marine.copernicus.eu" rel="noopener">Copernicus Marine</a>
+    <a href="https://atlasposidonia.com/es" rel="noopener">Atlas Posidonia</a>
+  </div>
+  <p class="note" data-k="beta"></p>
+  <footer><a href="/#balance" data-k="back"></a></footer>
+</main>
+
+<script>
+const K="title,vt,v1,v2,v3,v4,note,tt,c1,c2,c3,r1,r2,r3,r4,w1,w2,w3,w4,s1,s2,s3,live,l1,l2,back,beta,day,dusk,night,auto".split(",");
+const L={
+es:"Metodología|Cómo se verifica una tarea|Una tarea usa datos públicos de una zona concreta.|Un usuario la calcula en su dispositivo.|De 3 a 5 usuarios distintos repiten el cálculo.|Si coinciden, la tarea queda verificada y sus créditos pasan de provisionales a consolidados.|Los resultados simulados (placeholder) nunca cuentan como datos reales.|Temas y fuentes|Tema|Qué se mide|Estado|Biodiversidad y hongos|Vegetación (NDVI)|Posidonia|Hielo del Ártico|Registros y riqueza de especies en una zona, 2015–2024.|(NIR − rojo) / (NIR + rojo) en píxeles sin nubes.|Superficie de pradera en m².|Área de hielo marino en una zona, con radar (también en invierno).|Real|Beta|En desarrollo|Estado actual|Resultados reales|Tareas verificadas|Volver al inicio|Fase beta: solo la biodiversidad usa datos reales; el resto está en desarrollo y no cuenta como real.|Día|Crepúsculo|Noche|Automático",
+ca:"Metodologia|Com es verifica una tasca|Una tasca fa servir dades públiques d’una zona concreta.|Un usuari la calcula al seu dispositiu.|De 3 a 5 usuaris diferents repeteixen el càlcul.|Si coincideixen, la tasca queda verificada i els seus crèdits passen de provisionals a consolidats.|Els resultats simulats (placeholder) mai compten com a dades reals.|Temes i fonts|Tema|Què es mesura|Estat|Biodiversitat i fongs|Vegetació (NDVI)|Posidònia|Gel de l’Àrtic|Registres i riquesa d’espècies en una zona, 2015–2024.|(NIR − vermell) / (NIR + vermell) en píxels sense núvols.|Superfície de prada en m².|Àrea de gel marí en una zona, amb radar (també a l’hivern).|Real|Beta|En desenvolupament|Estat actual|Resultats reals|Tasques verificades|Torna a l’inici|Fase beta: només la biodiversitat fa servir dades reals; la resta està en desenvolupament i no compta com a real.|Dia|Crepuscle|Nit|Automàtic",
+eu:"Metodologia|Zeregina nola egiaztatzen den|Zeregin batek eremu zehatz bateko datu publikoak erabiltzen ditu.|Erabiltzaile batek bere gailuan kalkulatzen du.|3 eta 5 erabiltzaile desberdinek kalkulua errepikatzen dute.|Bat badatoz, zeregina egiaztatuta geratzen da eta bere kredituak behin-behinekoak izatetik finkatuak izatera pasatzen dira.|Simulatutako emaitzek (placeholder) ez dute inoiz datu errealtzat balio.|Gaiak eta iturriak|Gaia|Zer neurtzen den|Egoera|Biodibertsitatea eta onddoak|Landaredia (NDVI)|Posidonia|Artikoko izotza|Espezie-erregistroak eta aberastasuna eremu batean, 2015–2024.|(NIR − gorria) / (NIR + gorria) hodeirik gabeko pixeletan.|Belardiaren azalera m²-tan.|Itsas izotzaren azalera eremu batean, radarrarekin (neguan ere bai).|Erreala|Beta|Garatzen|Uneko egoera|Emaitza errealak|Egiaztatutako zereginak|Itzuli hasierara|Beta fasea: biodibertsitateak soilik erabiltzen ditu datu errealak; gainerakoa garatzen ari da eta ez du errealtzat balio.|Eguna|Ilunabarra|Gaua|Automatikoa",
+en:"Methodology|How a task is verified|A task uses public data for a specific area.|One user computes it on their device.|3 to 5 different users repeat the calculation.|If results agree, the task is verified and its credits go from provisional to consolidated.|Simulated (placeholder) results never count as real data.|Themes and sources|Theme|What is measured|Status|Biodiversity & fungi|Vegetation (NDVI)|Posidonia|Arctic ice|Species records and richness in an area, 2015–2024.|(NIR − red) / (NIR + red) on cloud-free pixels.|Seagrass meadow surface in m².|Sea-ice area in a zone, by radar (works in winter too).|Real|Beta|In development|Current status|Real results|Verified tasks|Back to home|Beta phase: only biodiversity uses real data; the rest is in development and does not count as real.|Day|Dusk|Night|Auto",
+fr:"Méthodologie|Comment une tâche est vérifiée|Une tâche utilise des données publiques d’une zone précise.|Un utilisateur la calcule sur son appareil.|3 à 5 utilisateurs différents refont le calcul.|S’ils concordent, la tâche est vérifiée et ses crédits passent de provisoires à consolidés.|Les résultats simulés (placeholder) ne comptent jamais comme données réelles.|Thèmes et sources|Thème|Ce qui est mesuré|Statut|Biodiversité et champignons|Végétation (NDVI)|Posidonie|Glace de l’Arctique|Observations et richesse d’espèces dans une zone, 2015–2024.|(PIR − rouge) / (PIR + rouge) sur les pixels sans nuages.|Surface d’herbier en m².|Surface de glace de mer dans une zone, par radar (aussi en hiver).|Réel|Bêta|En développement|État actuel|Résultats réels|Tâches vérifiées|Retour à l’accueil|Phase bêta : seule la biodiversité utilise des données réelles ; le reste est en développement et ne compte pas comme réel.|Jour|Crépuscule|Nuit|Automatique",
+de:"Methodik|So wird eine Aufgabe überprüft|Eine Aufgabe nutzt öffentliche Daten eines bestimmten Gebiets.|Ein Nutzer berechnet sie auf seinem Gerät.|3 bis 5 verschiedene Nutzer wiederholen die Berechnung.|Stimmen die Ergebnisse überein, gilt die Aufgabe als verifiziert und ihre Credits werden von vorläufig zu bestätigt.|Simulierte Ergebnisse (Platzhalter) zählen nie als echte Daten.|Themen und Quellen|Thema|Was gemessen wird|Status|Biodiversität und Pilze|Vegetation (NDVI)|Posidonia|Arktiseis|Artnachweise und Artenvielfalt in einem Gebiet, 2015–2024.|(NIR − Rot) / (NIR + Rot) bei wolkenfreien Pixeln.|Fläche der Seegraswiese in m².|Meereisfläche in einem Gebiet per Radar (auch im Winter).|Echt|Beta|In Entwicklung|Aktueller Stand|Echte Ergebnisse|Verifizierte Aufgaben|Zurück zur Startseite|Betaphase: Nur die Biodiversität nutzt echte Daten; der Rest ist in Entwicklung und zählt nicht als echt.|Tag|Dämmerung|Nacht|Automatisch",
+it:"Metodologia|Come viene verificato un compito|Un compito usa dati pubblici di una zona specifica.|Un utente lo calcola sul proprio dispositivo.|Da 3 a 5 utenti diversi ripetono il calcolo.|Se coincidono, il compito è verificato e i suoi crediti passano da provvisori a consolidati.|I risultati simulati (placeholder) non contano mai come dati reali.|Temi e fonti|Tema|Cosa si misura|Stato|Biodiversità e funghi|Vegetazione (NDVI)|Posidonia|Ghiaccio dell’Artico|Segnalazioni e ricchezza di specie in una zona, 2015–2024.|(NIR − rosso) / (NIR + rosso) sui pixel senza nuvole.|Superficie della prateria in m².|Area di ghiaccio marino in una zona, via radar (anche in inverno).|Reale|Beta|In sviluppo|Stato attuale|Risultati reali|Compiti verificati|Torna alla home|Fase beta: solo la biodiversità usa dati reali; il resto è in sviluppo e non conta come reale.|Giorno|Crepuscolo|Notte|Automatico",
+pt:"Metodologia|Como uma tarefa é verificada|Uma tarefa usa dados públicos de uma zona concreta.|Um utilizador calcula-a no seu dispositivo.|3 a 5 utilizadores diferentes repetem o cálculo.|Se coincidirem, a tarefa fica verificada e os seus créditos passam de provisórios a consolidados.|Os resultados simulados (placeholder) nunca contam como dados reais.|Temas e fontes|Tema|O que se mede|Estado|Biodiversidade e fungos|Vegetação (NDVI)|Posidónia|Gelo do Ártico|Registos e riqueza de espécies numa zona, 2015–2024.|(NIR − vermelho) / (NIR + vermelho) em píxeis sem nuvens.|Superfície da pradaria em m².|Área de gelo marinho numa zona, por radar (também no inverno).|Real|Beta|Em desenvolvimento|Estado atual|Resultados reais|Tarefas verificadas|Voltar ao início|Fase beta: só a biodiversidade usa dados reais; o resto está em desenvolvimento e não conta como real.|Dia|Crepúsculo|Noite|Automático",
+zh:"方法|任务如何验证|任务使用特定区域的公开数据。|一位用户在自己的设备上计算。|3 至 5 位不同用户重复计算。|若结果一致，任务即被验证，其积分由临时变为已确认。|模拟（占位）结果绝不计为真实数据。|主题与数据来源|主题|测量内容|状态|生物多样性与真菌|植被（NDVI）|波喜荡草（海草）|北极海冰|某区域 2015–2024 年的物种记录与丰富度。|对无云像素计算 (近红外 − 红) / (近红外 + 红)。|海草草甸面积（平方米）。|某区域的海冰面积，使用雷达（冬季亦可）。|真实|测试|开发中|当前状态|真实结果|已验证任务|返回首页|测试阶段：仅生物多样性使用真实数据；其余仍在开发中，不计为真实。|白天|黄昏|夜晚|自动",
+ja:"方法論|タスクの検証方法|タスクは特定の地域の公開データを使います。|1人のユーザーが自分の端末で計算します。|3〜5人の別のユーザーが計算を繰り返します。|結果が一致すればタスクは検証済みとなり、クレジットは仮から確定に変わります。|シミュレーション（プレースホルダー）の結果は実データとして数えません。|テーマとデータソース|テーマ|測定内容|状況|生物多様性と菌類|植生（NDVI）|ポシドニア（海草）|北極の海氷|地域内の種の記録数と種の豊富さ（2015〜2024年）。|雲のないピクセルで (近赤外 − 赤) / (近赤外 + 赤)。|海草藻場の面積（m²）。|地域内の海氷面積（レーダー使用、冬も可）。|実データ|ベータ|開発中|現在の状況|実際の結果|検証済みタスク|ホームに戻る|ベータ段階：実データを使うのは生物多様性のみ。他は開発中で実データとして数えません。|昼|夕暮れ|夜|自動",
+ru:"Методология|Как проверяется задача|Задача использует открытые данные по конкретной зоне.|Один пользователь считает её на своём устройстве.|От 3 до 5 разных пользователей повторяют расчёт.|Если результаты совпадают, задача считается проверенной, а её кредиты из предварительных становятся подтверждёнными.|Имитационные результаты (placeholder) никогда не считаются реальными данными.|Темы и источники|Тема|Что измеряется|Статус|Биоразнообразие и грибы|Растительность (NDVI)|Посидония|Арктический лёд|Записи и богатство видов в зоне, 2015–2024.|(БИК − красный) / (БИК + красный) по пикселям без облаков.|Площадь луга в м².|Площадь морского льда в зоне по радару (и зимой).|Реальные|Бета|В разработке|Текущее состояние|Реальные результаты|Проверенные задачи|На главную|Бета-фаза: реальные данные использует только биоразнообразие; остальное в разработке и не считается реальным.|День|Сумерки|Ночь|Авто",
+ar:"المنهجية|كيف يتم التحقق من المهمة|تستخدم المهمة بيانات عامة لمنطقة محددة.|يحسبها مستخدم على جهازه.|يكرر الحساب من 3 إلى 5 مستخدمين مختلفين.|إذا تطابقت النتائج تُعتبر المهمة موثّقة وتتحول أرصدتها من مؤقتة إلى مثبّتة.|النتائج المحاكاة (placeholder) لا تُحتسب أبدًا بيانات حقيقية.|المواضيع والمصادر|الموضوع|ما يُقاس|الحالة|التنوع الحيوي والفطريات|الغطاء النباتي (NDVI)|بوسيدونيا|جليد القطب الشمالي|سجلات الأنواع وثراؤها في منطقة، 2015–2024.|(الأشعة تحت الحمراء القريبة − الأحمر) / (الأشعة تحت الحمراء القريبة + الأحمر) على بكسلات خالية من السحب.|مساحة المروج البحرية بالمتر المربع.|مساحة الجليد البحري في منطقة بالرادار (حتى في الشتاء).|حقيقي|تجريبي|قيد التطوير|الحالة الحالية|النتائج الحقيقية|المهام الموثّقة|العودة إلى الرئيسية|مرحلة تجريبية: التنوع الحيوي وحده يستخدم بيانات حقيقية؛ الباقي قيد التطوير ولا يُحتسب حقيقيًا.|نهار|شفق|ليل|تلقائي"
+};
+const LANGS=Object.keys(L), $=s=>document.querySelector(s);
+function initLang(){
+  let q=new URLSearchParams(location.search).get("lang"), s=null;
+  try{s=localStorage.getItem("ecoclock_lang")}catch(e){}
+  const nav=(navigator.language||"en").split("-")[0].toLowerCase();
+  return [q,s,nav].find(x=>LANGS.includes(x))||"en";
+}
+function setLang(l){
+  const v=L[l].split("|"), t={}; K.forEach((k,i)=>t[k]=v[i]);
+  document.querySelectorAll("[data-k]").forEach(e=>e.textContent=t[e.dataset.k]);
+  document.documentElement.lang=l; document.documentElement.dir=l==="ar"?"rtl":"ltr";
+  document.title="Eco’clock — "+t.title; $("#lang").value=l;
+  try{localStorage.setItem("ecoclock_lang",l)}catch(e){}
+}
+function autoTheme(){const h=new Date().getHours();return h>=6&&h<18?"day":h>=18&&h<21?"dusk":"night"}
+function setTheme(m){document.documentElement.dataset.theme=m==="auto"?autoTheme():m}
+let th="auto"; try{th=localStorage.getItem("ecoclock_theme")||"auto"}catch(e){}
+$("#lang").onchange=e=>setLang(e.target.value);
+$("#theme").onchange=e=>{th=e.target.value;try{localStorage.setItem("ecoclock_theme",th)}catch(x){}setTheme(th)};
+setLang(initLang()); $("#theme").value=th; setTheme(th);
+setInterval(()=>{if(th==="auto")setTheme("auto")},60000);
+fetch("https://api.ecoclock.org/api/balance").then(r=>r.json()).then(j=>{
+  $("#n1").textContent=(j.actividad&&j.actividad.resultados_reales&&j.actividad.resultados_reales.tareas)??"—";
+  $("#n2").textContent=(j.verificadas&&j.verificadas.total)??"—";
+}).catch(()=>{});
+</script>
+</body>
+</html>
